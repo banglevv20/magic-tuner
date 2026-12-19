@@ -32,28 +32,75 @@ All changes are applied per game and do not modify global system settings.
 This approach ensures that users can freely adjust performance preferences without risk, without system instability, and without affecting non-gaming apps.
 
 
-## Addon Modules (Experimental)
-Magic Tuner includes an **Addon Module system** that allows power-users to extend or modify
-runtime behavior using custom scripts.  
-An Addon is packaged as a `.zip` file containing optional components such as:
+## Magic Addon
 
-- `install.sh` — installation routine executed by the user  
-- `customize/*` — silent scripts automatically applied when Magic Tuner starts  
-- `uninstall/uninstall.sh` — optional removal script  
-- `info.sh` — metadata descriptor (ID, name, version, author, description)
+Magic Addon is a modular extension system that allows users and developers to customize Android behavior through scripts and interactive interfaces.
+
+### Supported Features
+
+- Install, reinstall, enable, disable, refresh, and uninstall Magic Addons
+- Automatic execution of customization scripts
+- Custom module icons and backgrounds
+- Built-in version update checker
+- Integrated WebUI support
+- Magisk module management
+
+### Addon Structure
+
+A Magic Addon is distributed as a `.zip` package with the following structure:
+
+```text
+Addon.zip
+├── info.sh
+├── install.sh
+├── customize/
+├── uninstall/
+│   └── uninstall.sh
+└── webroot/
+    ├── index.html
+    ├── style.css
+    ├── script.js
+    └── actions/
+```
+
+- `info.sh` — Required addon metadata
+- `install.sh` — Required installation script
+- `customize/` — Optional customization scripts
+- `uninstall/` — Optional removal and cleanup scripts
+- `webroot/` — Optional interactive WebUI
+
+### WebUI Support
+
+Magic Tuner includes a built-in WebUI interface that allows developers to create interactive controls using HTML, CSS, and JavaScript.
+
+- Native WebUI integration for Magic Addons
+- WebUI support for installed Magisk modules
+- Compatibility with selected KernelSU and APatch WebUI APIs
+- Local HTML, CSS, and JavaScript resources
+- Interactive controls and script execution
+- Root or Shizuku access for Magic Addons
+- Root access required for Magisk modules
+
+WebUI assets must be placed inside the `webroot/` directory, with `index.html` as the main entry point.
+
+### Magisk Module Support
+
+Magic Tuner allows rooted users to manage installed Magisk modules directly from the Magic Addon interface.
+
+- View installed modules and their status
+- Enable or disable modules
+- Mark modules for removal
+- Open supported module WebUI interfaces
+
+Some module changes may require a device reboot.
 
 ### Auto-Run Behavior
-When the application enters the foreground, Magic Tuner scans all installed addons and executes
-their `customize` scripts (~~`global.sh`~~, ~~`system.sh`~~, ~~`secure.sh`~~, `props.sh`, `database.sh`) in silent mode.
-This enables persistent tweaks without user interaction.
+Magic Tuner automatically executes customization scripts from enabled addons once per device boot when the application is opened and the required access is available.
+Disabled addons are skipped, and incomplete executions can be retried later.
 
-### Purpose of the Addon System
-- Provide modular, user-controlled extensions  
-- Allow advanced system-level tuning via controlled scripts  
-- Enable per-device or per-game customization  
-- Maintain isolation from the core application logic  
-
-Addon Modules are optional and targeted at advanced users who require deeper control of Android system parameters.
+### Security and Permissions
+Magic Tuner uses the existing Root or Shizuku authorization to execute addon operations. External WebUI resources and navigation are restricted.
+Only install addons and modules from trusted developers.
 
 
 ## Credits
@@ -62,7 +109,8 @@ Addon Modules are optional and targeted at advanced users who require deeper con
 - **Android API Documentation** – [Android Developers](https://developer.android.com)  
 - **Root Environment Provider** – [Magisk (topjohnwu)](https://github.com/topjohnwu/Magisk)  
 - **Shizuku Service Provider** – [RikkaApps / Shizuku](https://shizuku.rikka.app/)  
-
+- **WebUI API Reference** – [KernelSU (tiann)](https://github.com/tiann/KernelSU)
+- **WebUI Compatibility Reference** – [APatch (bmax121)](https://github.com/bmax121/APatch)
 
 ## License
 Magic Tuner is proprietary software.  
@@ -74,6 +122,7 @@ Redistribution, modification, reverse engineering, or commercial use of this sof
 Android API documentation © [Google](https://developer.android.com)  
 Magisk root environment © [topjohnwu](https://github.com/topjohnwu/Magisk)  
 Shizuku service © [RikkaApps](https://shizuku.rikka.app/)
-
+KernelSU WebUI API © [KernelSU Contributors](https://github.com/tiann/KernelSU)
+APatch WebUI © [APatch Contributors](https://github.com/bmax121/APatch)
 
 **Note:** This project is closed-source. Documentation only.
