@@ -119,10 +119,10 @@ All rights reserved © 2023 Levv.
 Redistribution, modification, reverse engineering, or commercial use of this software — including its modules, scripts, assets, logic, or runtime components — is strictly prohibited without explicit written permission.
 
 ## Third-Party Attribution
-Android API documentation © [Google](https://developer.android.com)  
-Magisk root environment © [topjohnwu](https://github.com/topjohnwu/Magisk)  
-Shizuku service © [RikkaApps](https://shizuku.rikka.app/)
-KernelSU WebUI API © [KernelSU Contributors](https://github.com/tiann/KernelSU)
-APatch WebUI © [APatch Contributors](https://github.com/bmax121/APatch)
+- **Android API documentation ©** – [Google](https://developer.android.com)  
+- **Magisk root environment ©** – [topjohnwu](https://github.com/topjohnwu/Magisk)  
+- **Shizuku service ©** – [RikkaApps](https://shizuku.rikka.app/)
+- **KernelSU WebUI API ©** – [KernelSU Contributors](https://github.com/tiann/KernelSU)
+- **APatch WebUI ©** – [APatch Contributors](https://github.com/bmax121/APatch)
 
 **Note:** This project is closed-source. Documentation only.
